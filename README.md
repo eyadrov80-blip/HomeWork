@@ -91,6 +91,16 @@
                        если False — по возрастанию. По умолчанию True.
     :return: Новый отсортированный список.
 
+## 10.2 Тестирование. Pytest
+
+Добавлены тесты для ранее созданных функций.
+### test_masks.py
+Тесты функций test_get_mask_card_number() и test_get_mask_account() с использованием инструкции assert и функции pytest.raises().
+### test_processing.py
+Тесты функций filter_by_state() и sort_by_date() c использованием декоратора @pytest.fixture, определением фикстуры в файле conftest.py
+### test_widget.py
+Тесты функций get_date(), mask_account_card() и validate_account_card() с использованием инструкции assert и функции pytest.raises(), а так же применяется декоратор @pytest.mark.parametrize.
+
 ## Статус
 В разработке.
 
