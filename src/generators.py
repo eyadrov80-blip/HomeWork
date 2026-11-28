@@ -40,3 +40,33 @@ def transaction_descriptions(transactions: List[Dict[str, Any]]) -> Generator[st
     '''
     for operation in transactions:
         yield operation['description']
+
+
+def format_card_number(number: int) -> str:
+    '''
+    Форматирует одно число в вид 'XXXX XXXX XXXX XXXX'.
+    :param number: целое число (0 … 9 999 999 999 999 999)
+    :return: строка с группами по 4 цифры
+    '''
+    s = f"{number:016d}"                     # 16 цифр, ведущие нули
+    return " ".join(s[i:i + 4] for i in range(0, 16, 4))
+
+
+def card_number_generator(start_number: int, end_number: int) -> Generator[str, Any, None]:
+    '''
+    Генератор номера банковских карт в формате XXXX XXXX XXXX XXXX.
+    Диапазон от 0000 0000 0000 0001 до 9999 9999 9999 9999.
+    :param start_number: начальное значение для генерации
+    :param end_number: конечное значение для генерации
+    :return: Строка в формате 'XXXX XXXX XXXX XXXX'
+    '''
+    if start_number > end_number:
+        inx = -1
+    else:
+        inx = 1
+
+    for num in range(start_number, end_number + inx, inx):
+        if not (0 <= num <= 9_999_999_999_999_999):
+            raise ValueError  # ("Число должно помещаться в 16 цифр")
+        else:
+            yield format_card_number(num)
