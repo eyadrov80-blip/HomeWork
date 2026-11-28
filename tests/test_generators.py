@@ -1,4 +1,5 @@
 import pytest
+
 from src.generators import filter_by_currency
 
 
@@ -10,6 +11,7 @@ def test_filter_by_currency_USD(transactions):
     with pytest.raises(StopIteration):
         next(generator)
 
+
 def test_filter_by_currency_RUB(transactions):
     generator = filter_by_currency(transactions, 'RUB')
     assert next(generator) == transactions[2]
@@ -17,10 +19,12 @@ def test_filter_by_currency_RUB(transactions):
     with pytest.raises(StopIteration):
         next(generator)
 
+
 def test_filter_by_currency_EU(transactions):
     generator = filter_by_currency(transactions, 'EU')
     with pytest.raises(StopIteration):
         next(generator)
+
 
 def test_filter_by_currency_(transactions):
     generator = filter_by_currency(transactions, '')

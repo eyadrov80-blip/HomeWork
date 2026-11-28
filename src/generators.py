@@ -1,5 +1,6 @@
 from typing import Any, Dict, Generator, List
 
+
 # fmt: off
 def filter_by_currency(transactions: List[Dict[str, Any]],
                        currency_code: str) -> Generator[dict[str, Any], Any, None]:
