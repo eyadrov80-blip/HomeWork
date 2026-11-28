@@ -1,6 +1,6 @@
 import pytest
 
-from src.generators import filter_by_currency
+from src.generators import filter_by_currency, transaction_descriptions
 
 
 def test_filter_by_currency_USD(transactions):
@@ -28,5 +28,15 @@ def test_filter_by_currency_EU(transactions):
 
 def test_filter_by_currency_(transactions):
     generator = filter_by_currency(transactions, '')
+    with pytest.raises(StopIteration):
+        next(generator)
+
+def test_transaction_descriptions(transactions):
+    generator = transaction_descriptions(transactions)
+    assert next(generator) == transactions[0]['description']
+    assert next(generator) == transactions[1]['description']
+    assert next(generator) == transactions[2]['description']
+    assert next(generator) == transactions[3]['description']
+    assert next(generator) == transactions[4]['description']
     with pytest.raises(StopIteration):
         next(generator)
