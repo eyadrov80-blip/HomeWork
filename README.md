@@ -7,7 +7,7 @@
 
 Настроен файл .flake8 для конфигурации линтера Flake8. Добавлены конфигурации для black, isort и mypy в файл pyproject.toml.
 
-В пакете src создан модуль masks.py со следующими функциями:
+### В пакете src создан модуль masks.py со следующими функциями:
 
 #### get_mask_card_number(pan_input: str) -> str
 
@@ -45,7 +45,7 @@
 
 В процессе разработки кода производились commit, фиксируя основные этапы создания кода.
 
-В пакете src добавлен новый модуль widget.py со следующими функциями:
+### В пакете src добавлен новый модуль widget.py со следующими функциями:
 
 #### mask_account_card(account_card: str) -> str:
 
@@ -75,7 +75,7 @@
 
 Содержимое локального репозитория залито в репозиторий на GitHub.
 
-В пакете src добавлен новый модуль processing.py со следующими функциями:
+### В пакете src добавлен новый модуль processing.py со следующими функциями:
 #### filter_by_state(input_list_dict: List[Dict[str, Any]], state: str = "EXECUTED") -> List[Dict[str, Any]]:
 
     Возвращает новый список словарей, отфильтрованный по значению ключа 'state'.
@@ -91,15 +91,55 @@
                        если False — по возрастанию. По умолчанию True.
     :return: Новый отсортированный список.
 
-## 10.2 Тестирование. Pytest
+## Урок 10.2 Тестирование. Pytest
 
-Добавлены тесты для ранее созданных функций.
+### В пакете tests добавлены новые модули: 
+### conftest.py
+Файл с определением фикстур.
 ### test_masks.py
 Тесты функций test_get_mask_card_number() и test_get_mask_account() с использованием инструкции assert и функции pytest.raises().
 ### test_processing.py
 Тесты функций filter_by_state() и sort_by_date() c использованием декоратора @pytest.fixture, определением фикстуры в файле conftest.py
 ### test_widget.py
 Тесты функций get_date(), mask_account_card() и validate_account_card() с использованием инструкции assert и функции pytest.raises(), а так же применяется декоратор @pytest.mark.parametrize.
+
+## Урок 11.1 Включения и генераторы
+
+### В пакете src добавлен новый модуль generators.py со следующими функциями:
+#### filter_by_currency(transactions: List[Dict[str, Any]], currency_code: str) -> Generator[dict[str, Any], Any, None]:
+    Возвращает итератор, который поочередно выдает транзакции, где валюта операции соответствует заданной.
+    :param transactions: список словарей, представляющих транзакции, в формате:
+        [   {   "id": 939719570,
+                "state": "EXECUTED",
+                "date": "2018-06-30T02:08:58.425572",
+                "operationAmount": {"amount": "9824.07", "currency": {"name": "USD", "code": "USD"}},
+                "description": "Перевод организации",
+                "from": "Счет 75106830613657916952",
+                "to": "Счет 11776614605963066702"                           },   ...     ]
+    :param currency_code: значение для фильтрации по ключу code
+    :return: Итератор (Словарь) соответствующий ключу
+
+#### transaction_descriptions(transactions: List[Dict[str, Any]]) -> Generator[str]:
+    Возвращает описание каждой операции по очереди.
+    :param transactions: список словарей, представляющих транзакции, в формате:
+        [   {   "id": 939719570,
+                "state": "EXECUTED",
+                "date": "2018-06-30T02:08:58.425572",
+                "operationAmount": {"amount": "9824.07", "currency": {"name": "USD", "code": "USD"}},
+                "description": "Перевод организации",
+                "from": "Счет 75106830613657916952",
+                "to": "Счет 11776614605963066702"                           },   ...     ]
+    :return: Дескриптор операции (Строка)
+
+#### card_number_generator(start: int, stop: int) -> Generator[str, Any, None]:
+    Генератор номера банковских карт в формате XXXX XXXX XXXX XXXX.
+    Диапазон от 0000 0000 0000 0001 до 9999 9999 9999 9999.
+    :param start: начальное значение для генерации
+    :param stop: конечное значение для генерации
+    :return: Строка в формате 'XXXX XXXX XXXX XXXX'
+
+### В пакете tests добавлен новый модуль test_generators.py
+Тесты функций filter_by_currency(), transaction_descriptions() и card_number_generator().
 
 ## Статус
 В разработке.
@@ -112,5 +152,5 @@
 git clone git@github.com:eyadrov80-blip/HomeWork.git
 ```
 ```bashn
-poetry run python -m src.main
+poetry run python ???
 ```
